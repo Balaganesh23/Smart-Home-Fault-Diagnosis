@@ -129,22 +129,19 @@ recommendation_results = get_recommendations(conclusions)
 
 st.header("Diagnosis Results")
 
-    if conclusions:
-        for result in conclusions:
+if conclusions:
+    for result in conclusions:
+        if result == "No Fault Indicated":
+            st.success(result)
+        else:
+            st.warning(result)
 
-            if result == "No Fault Indicated":
-                st.success(result)
-            else:
-                st.warning(result)
-
-    else:
-        st.info("No matching fault rule was triggered.")
+else:
+    st.info("No matching fault rule was triggered.")
 
 
 # Display fired rules
-
-    st.subheader("Rules Triggered")
-
+st.subheader("Rules Triggered")
     if fired_rules:
         for rule in fired_rules:
             st.write("✅", rule)
@@ -154,9 +151,9 @@ st.header("Diagnosis Results")
 
 # Display visualization
 
-        st.divider()
+st.divider()
 
-        st.header("Rule Execution Visualization")
+    st.header("Rule Execution Visualization")
 
         fig = draw_rule_graph(facts, fired_rules)
 
