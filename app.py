@@ -172,7 +172,7 @@ else:
     st.success("No matching fault detected.")
     st.info("Continue monitoring the sensor readings.")
 
-        if fig is not None:
-            st.pyplot(fig)
-        else:
-            st.info("No rules were triggered.")
+if fig is not None:
+    st.pyplot(fig)
+else:
+    st.info("No rules were triggered.")
