@@ -127,7 +127,7 @@ recommendation_results = get_recommendations(conclusions)
 
 # Display results
 
-    st.header("Diagnosis Results")
+st.header("Diagnosis Results")
 
     if conclusions:
         for result in conclusions:
