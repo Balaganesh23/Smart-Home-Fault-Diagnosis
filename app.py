@@ -1,6 +1,6 @@
 from visualization import draw_rule_graph        
 import streamlit as st
-
+from recommendations import get_recommendations
 from forward_chaining import forward_chaining
 
 
@@ -123,6 +123,7 @@ if st.button("Analyze Smart Home", type="primary"):
         st.pyplot(fig)
     else:
         st.info("No rules were triggered.")
+recommendation_results = get_recommendations(conclusions)
 
 # Display results
 
@@ -158,6 +159,22 @@ if st.button("Analyze Smart Home", type="primary"):
         st.header("Rule Execution Visualization")
 
         fig = draw_rule_graph(facts, fired_rules)
+
+st.subheader("Fault Recommendations")
+
+if recommendation_results:
+
+    for item in recommendation_results:
+
+        st.warning(f"Fault: {item['fault']}")
+
+        st.info(
+            f"Recommendation: {item['recommendation']}"
+        )
+
+else:
+    st.success("No matching fault detected.")
+    st.info("Continue monitoring the sensor readings.")
 
         if fig is not None:
             st.pyplot(fig)
