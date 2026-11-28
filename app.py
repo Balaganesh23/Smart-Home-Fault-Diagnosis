@@ -1,5 +1,7 @@
-from visualization import draw_rule_graph        
+
 import streamlit as st
+
+from visualization import draw_rule_graph
 from recommendations import get_recommendations
 from forward_chaining import forward_chaining
 
@@ -61,7 +63,7 @@ with col2:
     fan_sound = st.selectbox(
         "Fan Sound Detection",
         ["Yes", "No"]
-)
+    )
 
 
 st.divider()
@@ -76,6 +78,8 @@ if st.button("Analyze Smart Home", type="primary"):
 
     if temperature == "High":
         facts.append("temperature_high")
+    else:
+        facts.append("temperature_normal")
 
     if fan == "Working":
         facts.append("fan_working")
@@ -84,20 +88,26 @@ if st.button("Analyze Smart Home", type="primary"):
 
     if power == "High":
         facts.append("power_high")
+    else:
+        facts.append("power_normal")
 
     if voltage == "Abnormal":
         facts.append("voltage_abnormal")
+    else:
+        facts.append("voltage_normal")
 
     if smoke == "Yes":
         facts.append("smoke_detected")
-        
+    else:
+        facts.append("smoke_not_detected")
+
     if fan_sound == "Yes":
         facts.append("fan_sound_detected")
     else:
         facts.append("fan_sound_not_detected")
 
-    # Check whether all readings are normal
 
+    # Check whether all readings are normal
     if (
         temperature == "Normal"
         and fan == "Working"
@@ -109,11 +119,56 @@ if st.button("Analyze Smart Home", type="primary"):
 
 
     # Apply Forward Chaining
-
-    # Apply Forward Chaining
-
     conclusions, fired_rules = forward_chaining(facts)
-        # Display Rule Execution Visualization
+
+    # Diagnosis Results
+    st.divider()
+    st.header("Diagnosis Results")
+
+    if conclusions:
+        for result in conclusions:
+
+            if result == "No Fault Indicated":
+                st.success(result)
+            else:
+                st.warning(result)
+
+    else:
+        st.info("No matching fault rule was triggered.")
+
+
+    # Display fired rules
+    st.subheader("Rules Triggered")
+
+    if fired_rules:
+        for rule in fired_rules:
+            st.write("✅", rule)
+    else:
+        st.write("No rules triggered.")
+
+
+    # Fault Recommendations
+    st.divider()
+    st.header("Fault Recommendations")
+
+    recommendation_results = get_recommendations(conclusions)
+
+    if recommendation_results:
+
+        for item in recommendation_results:
+
+            st.warning(f"Fault: {item['fault']}")
+
+            st.info(
+                f"Recommendation: {item['recommendation']}"
+            )
+
+    else:
+        st.success("No matching fault detected.")
+        st.info("Continue monitoring the sensor readings.")
+
+
+    # Rule Execution Visualization
     st.divider()
     st.header("Rule Execution Visualization")
 
@@ -123,56 +178,3 @@ if st.button("Analyze Smart Home", type="primary"):
         st.pyplot(fig)
     else:
         st.info("No rules were triggered.")
-recommendation_results = get_recommendations(conclusions)
-
-# Display results
-
-st.header("Diagnosis Results")
-
-if conclusions:
-    for result in conclusions:
-        if result == "No Fault Indicated":
-            st.success(result)
-        else:
-            st.warning(result)
-
-else:
-    st.info("No matching fault rule was triggered.")
-
-
-# Display fired rules
-st.subheader("Rules Triggered")
-if fired_rules:
-    for rule in fired_rules:
-        st.write("✅", rule)
-else:
-    st.write("No rules triggered.")
-
-
-# Display visualization
-
-st.divider()
-
-st.header("Rule Execution Visualization")
-
-fig = draw_rule_graph(facts, fired_rules)
-
-st.subheader("Fault Recommendations")
-
-if recommendation_results:
-    for item in recommendation_results:
-
-        st.warning(f"Fault: {item['fault']}")
-
-        st.info(
-            f"Recommendation: {item['recommendation']}"
-        )
-
-else:
-    st.success("No matching fault detected.")
-    st.info("Continue monitoring the sensor readings.")
-
-if fig is not None:
-    st.pyplot(fig)
-else:
-    st.info("No rules were triggered.")
