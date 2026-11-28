@@ -58,6 +58,11 @@ with col2:
         ["No", "Yes"]
     )
 
+    fan_sound = st.selectbox(
+        "Fan Sound Detection",
+        ["Yes", "No"]
+)
+
 
 st.divider()
 
@@ -85,6 +90,11 @@ if st.button("Analyze Smart Home", type="primary"):
 
     if smoke == "Yes":
         facts.append("smoke_detected")
+        
+    if fan_sound == "Yes":
+        facts.append("fan_sound_detected")
+    else:
+        facts.append("fan_sound_not_detected")
 
     # Check whether all readings are normal
 
