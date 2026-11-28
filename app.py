@@ -155,12 +155,11 @@ st.divider()
 
 st.header("Rule Execution Visualization")
 
-    fig = draw_rule_graph(facts, fired_rules)
+fig = draw_rule_graph(facts, fired_rules)
 
 st.subheader("Fault Recommendations")
 
 if recommendation_results:
-
     for item in recommendation_results:
 
         st.warning(f"Fault: {item['fault']}")
