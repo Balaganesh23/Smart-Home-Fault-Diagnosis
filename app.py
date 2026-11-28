@@ -153,9 +153,9 @@ else:
 
 st.divider()
 
-    st.header("Rule Execution Visualization")
+st.header("Rule Execution Visualization")
 
-        fig = draw_rule_graph(facts, fired_rules)
+    fig = draw_rule_graph(facts, fired_rules)
 
 st.subheader("Fault Recommendations")
 
