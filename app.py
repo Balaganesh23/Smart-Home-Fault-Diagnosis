@@ -142,11 +142,11 @@ else:
 
 # Display fired rules
 st.subheader("Rules Triggered")
-    if fired_rules:
-        for rule in fired_rules:
-            st.write("✅", rule)
-    else:
-        st.write("No rules triggered.")
+if fired_rules:
+    for rule in fired_rules:
+        st.write("✅", rule)
+else:
+    st.write("No rules triggered.")
 
 
 # Display visualization
